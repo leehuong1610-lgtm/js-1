@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Tạo Thẻ Sinh Viên Hiện Đại</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            background-color: white;
+            padding: 30px;
+            margin: 20px;
+            width: 350px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .input-r {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        p {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: #4A90E2;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #4A90E2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s, transform 0.2s;
+        }
+
+        button:hover {
+            background-color: #357ABD;
+            transform: translateY(-2px);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .an-di {
+            display: none;
+        }
+
+        #the-result {
+            padding: 0; 
+            overflow: hidden;
+        }
+
+        .the-header {
+            background-color: #4A90E2;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .the-header h2 {
+            color: white;
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .the-body {
+            padding: 30px 20px;
+            display:flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .avatar-placeholder {
+            width: 80px;
+            height: 80px;
+            background-color: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 3px solid #4A90E2;
+            font-size: 40px;
+        }
+
+        img {
+            border-radius: 50%;
+            width: 80px;
+            height: 80px;
+        }
+
+        .content {
+            margin-left: 8px;
+        }
+
+        .content p {
+            margin: 10px 0;
+            color: #444;
+        }
+
+        .content strong {
+            color: #888;
+            font-size: 12px;
+            text-transform: uppercase;
+            display: block;
+        }
+
+        .content span {
+            font-size: 18px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .the-footer {
+            padding: 0 20px 20px;
+        }
+
+        .btn-back {
+            background-color: #f1f1f1;
+            color: #666;
+        }
+
+        .btn-back:hover {
+            background-color: #e5e5e5;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="input" class="box">
+        <h2>Thông Tin Sinh Viên</h2>
+        
+        <div class="input-r">
+            <label>HỌ VÀ TÊN</label>
+            <input type="text" id="name" placeholder="Nguyễn Văn A">
+        </div>
+
+        <div class="input-r">
+            <label>MÃ SỐ SINH VIÊN</label>
+            <input type="text" id="mssv-input" placeholder="20241234">
+        </div>
+
+        <button onclick="taoThe()">TẠO THẺ NGAY</button>
+    </div>
+
+
+
+    <div id="the-result" class="box an-di">
+        <div class="the-header">
+            <h2>THẺ SINH VIÊN</h2>
+        </div>
+        
+        <div class="the-body">
+            <div class="avatar-placeholder">
+                <img src="image/yapapa cat.jpeg" alt="Avatar" width="80" height="80">
+            </div>
+
+            <div class="content">
+                <p>
+                    <strong>Họ và tên</strong>
+                    <span id="name-out"></span>
+                </p>
+                <p>
+                    <strong>Mã số sinh viên</strong>
+                    <span id="mssv-out"></span>
+                </p>
+            </div>
+        </div>
+
+        <div class="the-footer">
+            <button class="btn-back" onclick="back()">Quay lại</button>
+        </div>
+    </div>
+
+    <script>
+        function taoThe() {
+            const ten = document.getElementById("name").value;
+            const mssv = document.getElementById("mssv-input").value;
+
+            if (ten.trim() === "" || mssv.trim() === "") {
+                alert("Điền đầy đủ thông tin giùm shop!");
+                return;
+            }
+
+            document.getElementById("name-out").innerText = ten;
+            document.getElementById("mssv-out").innerText = mssv;
+
+            document.getElementById("input").style.display = "none";
+            document.getElementById("the-result").style.display = "block";
+        }
+
+        function back() {
+            document.getElementById("input").style.display = "block";
+            document.getElementById("the-result").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
